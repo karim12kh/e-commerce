@@ -1,0 +1,10 @@
+    <input [(ngModel)]="text" class="border border-green-500 w-3/4 block m-auto my-10 rounded" type="search">
+
+<section>
+   <div class="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-5 my-5">
+    @for (item of productList() |filter:text; track item._id) {
+ <app-card class="my-4"  [oneproduct]="item"></app-card>
+    }
+ 
+</div> 
+</section>

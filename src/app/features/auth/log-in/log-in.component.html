@@ -1,0 +1,113 @@
+<h2 class="text-center text-5xl font-medium text-green-700">login Form</h2>
+<div class="w-9/12 mx-auto my-5">
+
+@if (errorMessage().length>0) {
+
+ <div class="p-4 mb-5 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  <span class="font-medium">{{errorMessage()}}</span> .
+</div>
+
+}
+
+    <form class="my-3" [formGroup]="loginform" (ngSubmit)="loginSubmit()">
+
+
+
+    
+    
+<div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-green-700 dark:text-white">Email address :</label>
+    <input type="email"  formControlName="email" class="bg-gray-50 border border-gray-300 text-green-700 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"  required />
+    
+
+@if (
+loginform.get('email')?.errors && loginform.get('email')?.touched) 
+{
+@if(loginform.get('email')?.errors?.['required']){
+    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  <span class="font-medium">this field is required</span> 
+</div>
+}
+
+@else if (loginform.get('email')?.errors?.['email']) {
+    <div class="p-4 mb-5 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  <span class="font-medium">plz enter vaild email</span> .
+</div>
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div> 
+
+
+
+<div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-green-700 dark:text-white">Password :</label>
+        <input type="password" formControlName="password"  class="bg-gray-50 border border-gray-300 text-green-700 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"  required />
+   
+   
+   
+   
+   @if (
+loginform.get('password')?.errors && loginform.get('password')?.touched) 
+{
+@if(loginform.get('password')?.errors?.['required']){
+    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  <span class="font-medium">this field is required</span> 
+</div>
+}
+
+@else if (loginform.get('password')?.errors?.['pattern']) {
+    <div class="p-4 mb-5 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  <span class="font-medium"> At least 8 chars, uppercase + lowercase + digit + special char</span> .
+</div>
+}
+}
+   
+   
+   
+   
+   
+    </div> 
+ 
+
+<div class="flex  justify-between">
+       
+        <a routerLink="/forget-password" class="text-green-500 cursor-pointer"> forgot password</a>
+ <button   [disabled]="!loginform.valid" class="bg-green-800 cursor-pointer disabled:cursor-not-allowed  disabled:bg-green-400 text-white rounded p-4 ">login
+          @if (isLoading()) {<i class="fa-solid fa-spinner fa-spin"></i>}
+        </button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</form>
+</div>

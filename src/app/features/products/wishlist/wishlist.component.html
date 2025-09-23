@@ -1,0 +1,48 @@
+
+<section class="bg-gray-100 container rounded-4 my-6 p-8">
+    <div class="p-6  ">
+  <!-- Title -->
+  <h2 class="text-2xl font-bold mb-6">My wish List</h2>
+
+  @for (item of wishListItems(); track item._id) {
+     <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-md ">
+    <!-- Image -->
+    <div class="w-32 h-40 flex items-center justify-center bg-gray-100 rounded-lg overflow-hidden">
+      <img [src]="item.imageCover" [alt]="item.title"
+           class="object-cover w-full h-full" />
+    </div>
+
+    <!-- Item Info -->
+    <div class="flex-1">
+      <h3 class="text-lg font-semibold text-gray-800">
+{{    item.title   }}      </h3>
+      <p class="text-green-600 font-semibold mt-1">  {{item.price}}  EGP</p>
+
+      <!-- Remove -->
+      <button (click)="removeItem(item._id)" class=" cursor-pointer  mt-2 flex items-center text-red-500 hover:text-red-600 transition ">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
+             viewBox="0 0 24 24" class="w-5 h-5 mr-1">
+          <path d="M9 3v1H4v2h16V4h-5V3H9zm-4 6v12a2 2 0 0 0 2 2h10a2 
+                   2 0 0 0 2-2V9H5zm3 2h2v8H8v-8zm6 
+                   0h2v8h-2v-8z"/>
+        </svg>
+        Remove
+      </button>
+    </div>
+
+    <!-- Add to Cart Button -->
+    <button (click)="addToCart(item._id)" class="px-4 py-2 border border-green-500 text-green-600 rounded-lg 
+                   hover:bg-green-50 transition">
+      add To Cart
+    </button>
+  </div> 
+  <br>
+  }
+ 
+
+
+
+</div>
+
+   
+</section>

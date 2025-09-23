@@ -1,0 +1,15 @@
+
+<section class="container">
+  <h4 class="text-green-700 text-2xl font-bold my-6">Shop Popular Categories</h4>
+
+
+<owl-carousel-o class="my-10" [options]="customOptions">
+
+    @for (slide of categoriesList(); track slide._id) {
+      <ng-template class="w-10" carouselSlide [id]="slide._id">
+        <img class=" h-[15.625rem]"   [src]="slide.image" [alt]="slide.name" [title]="slide.name">
+      </ng-template>
+    }
+
+  </owl-carousel-o>
+</section>
