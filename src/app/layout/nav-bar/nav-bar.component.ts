@@ -6,7 +6,7 @@ import { CartComponent } from '../../features/products/cart/cart.component';
 
 @Component({
   selector: 'app-nav-bar',
-  imports: [RouterLink,RouterLinkActive],
+  imports: [RouterLink,RouterLinkActive,],
   templateUrl: './nav-bar.component.html',
   styleUrls: ['./nav-bar.component.scss']
 })
@@ -49,6 +49,7 @@ logOut(){
 showCount(){
   this.cartService.getUserCart().subscribe((res)=>{
         this.count.set(res.numOfCartItems)
+        // this.cartService.displayCartCount()
 
   })
 }

@@ -44,7 +44,7 @@ setUserData(){
 
 } 
 decodeTOken(){
-  return jwtDecode(localStorage.getItem('userToken')!)
+  return jwtDecode(localStorage.getItem('userToken')!);
 }
 
 

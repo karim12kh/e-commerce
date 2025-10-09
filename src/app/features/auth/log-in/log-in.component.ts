@@ -32,7 +32,7 @@ loginSubmit(){
           this.authService.setUserData();
           this.router.navigate(['/home']);
           
-        // console.log(response);
+        console.log(response);
         
      
         

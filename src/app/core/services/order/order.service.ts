@@ -14,4 +14,10 @@ export class OrderService {
       shippingAddress: addressValue,
     })
   }
+  cashOrder(cartId:string|null,addressValue:object):Observable<any>{
+    return this.httpClient.post(`${environment.baseUrl}orders/${cartId}`,{
+      shippingAddress: addressValue,
+    })
+  }
+
 }

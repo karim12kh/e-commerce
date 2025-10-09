@@ -11,6 +11,8 @@ import { PlatformbrowserService } from '../platformbrowser/platformbrowser.servi
 })
 export class CartService {
   private platformbrowserService: PlatformbrowserService=inject(PlatformbrowserService);
+// count=signal<number>(0);
+// cartProducts=signal<any[]>([]);
 
   private httpClient:HttpClient=inject(HttpClient);
 // userTokenHeader:any;
@@ -61,15 +63,28 @@ clearCart():Observable<any>{
 
 
 
-
-
-
-
-
-
-
+// displayCartCount(){
+// this.getUserCart().subscribe({
+//   next:(res)=>{
+    
+//     this.cartProducts.set(res.data.products)
+//     this.count.set(res.numOfCartItems)
+  
+//   },
+//   error:(err)=>{
+//     console.log(err);
+//   },
+// })
 
 }
+
+
+
+
+
+
+
+
 
 
 

@@ -1,11 +1,11 @@
 
-<section class="bg-gray-100 container rounded-4 my-6 p-8">
+<section class="bg-gray-100 container dark:bg-gray-500 rounded-4 my-6 p-8">
     <div class="p-6  ">
   <!-- Title -->
   <h2 class="text-2xl font-bold mb-6">My wish List</h2>
 
   @for (item of wishListItems(); track item._id) {
-     <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-md ">
+     <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-md  dark:bg-gray-600">
     <!-- Image -->
     <div class="w-32 h-40 flex items-center justify-center bg-gray-100 rounded-lg overflow-hidden">
       <img [src]="item.imageCover" [alt]="item.title"
@@ -14,9 +14,9 @@
 
     <!-- Item Info -->
     <div class="flex-1">
-      <h3 class="text-lg font-semibold text-gray-800">
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
 {{    item.title   }}      </h3>
-      <p class="text-green-600 font-semibold mt-1">  {{item.price}}  EGP</p>
+      <p class="text-green-600 font-semibold mt-1 dark:text-white">  {{item.price}}  EGP</p>
 
       <!-- Remove -->
       <button (click)="removeItem(item._id)" class=" cursor-pointer  mt-2 flex items-center text-red-500 hover:text-red-600 transition ">
