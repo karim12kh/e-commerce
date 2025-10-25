@@ -1,46 +1,94 @@
 
-<div class="w-9/12 my-30 mx-auto">
-    <a
-        class="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-sm md:flex-row hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700">
-        <img class="object-cover w-full rounded-t-lg h-96 md:h-auto md:w-48 md:rounded-none md:rounded-s-lg"
-            [src]="product().imageCover" alt="">
-        <div class="flex flex-col justify-between p-4 leading-normal">
-            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{{product().description}}</h5>
-            <h5 class="mb-2 text-xl font-semibold tracking-tight text-gray-400 dark:text-white">{{product().description}}
-            </h5>
-            <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Here are the biggest enterprise technology
-                acquisitions of 2021 so far, in reverse chronological order.</p>
 
-            <span class="text-green-500">{{product().category.name}}</span>
+   
+<div class="w-11/12 md:w-9/12 mx-auto my-12">
+  <div
+    class="flex flex-col md:flex-row bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-md overflow-hidden"
+  >
+    <!-- 🖼️ سلايدر الصور -->
+    <div class="w-full md:w-1/2 bg-gray-50 dark:bg-gray-900">
+       
+      <owl-carousel-o [options]="customOptions">
+           @for (slide of product().images; track $index){
+            <ng-template
+          carouselSlide
+        
+        >
+          <img
+            class="object-contain w-full h-[300px] sm:h-[400px] md:h-[500px]"
+            [src]="slide"
+            [alt]="product().title"
+            [title]="product().brand.name"
+          />
+        </ng-template>
+           }
+        
+      </owl-carousel-o>
+   
+    </div>
 
-            <div class="flex items-center justify-between">
-                <span class="font-light text-xl text-black dark:text-white">{{product().price}} EGP </span>
-                <div class="flex items-center mt-2.5 mb-5">
-                    <div class="flex flex-col items-center space-x-1 rtl:space-x-reverse">
-                        <svg class="w-4 h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                            fill="currentColor" viewBox="0 0 22 20">
-                            <path
-                                d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z" />
-                        </svg>
+    <!-- 📄 تفاصيل المنتج -->
+    <div class="flex flex-col justify-between p-6 md:p-8 md:w-1/2">
+      <div>
+        <!-- Brand -->
+        <h2 class="text-2xl font-extrabold text-green-600 dark:text-green-400 mb-2 uppercase">
+          {{ product().brand.name }}
+        </h2>
 
-                    </div>
-                    <span class=" font-light text-xl text-black py-0.5 rounded-sm ">5.0</span>    
+        <!-- Title -->
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white leading-snug mb-4">
+          {{ product().title }}
+        </h1>
 
-                </div>
-     
-            </div>
-<div class="flex items-center justify-between" >
-    
-            <button (click)="addToCart(product()._id)"
-                class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 w-3/4 mx-auto ">Add
-                to cart</button>
-                          <i   (click)="addToWishList(product()._id)" [style.color]="color" class="fa-solid fa-heart text-4xl cursor-pointer "></i>
+        <!-- Description -->
+        <p class="text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed mb-4">
+          {{ product().description }}
+        </p>
 
+        <!-- Category -->
+        <span class="inline-block text-green-600 dark:text-green-400 font-semibold text-lg mb-4">
+          {{ product().category.name }}
+        </span>
+      </div>
+
+      <!-- Price + Rating -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-4 mb-6">
+        <span class="text-3xl font-bold text-gray-900 dark:text-white">
+          {{ product().price }} EGP
+        </span>
+
+        <div class="flex items-center mt-2 sm:mt-0">
+          <svg
+            class="w-6 h-6 text-yellow-400"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <span class="ml-1 text-lg text-gray-700 dark:text-gray-400 font-medium">
+            {{ product().ratingsAverage }}
+          </span>
         </div>
-</div>
+      </div>
 
+      <!-- Buttons -->
+      <div class="flex items-center justify-between gap-4">
+        <button
+          (click)="addToCart(product()._id)"
+          class="cursor-pointer w-full sm:w-3/4 text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:ring-green-300 font-medium rounded-xl text-lg px-6 py-3 text-center dark:focus:ring-green-800 transition-all duration-200"
+        >
+          + Add to Cart
+        </button>
 
-
-
-    </a>
+        <i
+          class="fa-solid fa-heart text-3xl cursor-pointer transition-all duration-300 "
+          [ngClass]="isInWishlist(product()._id) ? 'text-red-600' : 'text-gray-400 hover:text-red-500'"
+          (click)="toggleWishlist(product()._id)"
+        ></i>
+      </div>
+    </div>
+  </div>
 </div>

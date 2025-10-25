@@ -1,5 +1,5 @@
 import { AllProductsService } from './../../../core/services/products/all-products.service';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, Input, signal } from '@angular/core';
 import { ProductsSharedComponent } from "../../../shared/component/products-shared/products-shared.component";
 import { HomeComponent } from '../home/home.component';
 import { Product } from '../../../core/interfaces/product';
@@ -15,7 +15,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class ProductsComponent {
  private allProductsService=inject(AllProductsService);  
-productList=signal<Product[]>([]);
+  productList=signal<Product[]>([]);
+  //  @Input() stockStatuses: string[] = [];
+
 text:string='';
 
 ngOnInit(): void {

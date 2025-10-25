@@ -17,6 +17,8 @@ export    interface Product {
   createdAt: string;
   updatedAt: string;
   id: string;
+    stockStatus?: 'In Stock' | 'Out Of Stock';
+
 }
 
 export interface Category {

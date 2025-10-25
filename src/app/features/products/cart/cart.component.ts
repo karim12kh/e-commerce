@@ -1,4 +1,3 @@
-import { OrderComponent } from './../orders/order/order.component';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from './../../../core/services/cart/cart.service';
 import { Component, inject, signal } from '@angular/core';
@@ -31,7 +30,6 @@ removeItem(pId:string){
     next:(res)=>{
      this.toastr.success("your item deleted successfully")
       this.displayCart()
-      // console.log(res);
     },
     error:(err)=>{
       console.log(err);
@@ -46,10 +44,11 @@ removeItem(pId:string){
 displayCart(){
 this.cartService.getUserCart().subscribe({
   next:(res)=>{
-    this.cartId.set(res.cartId)
+    this.cartId.set(res.data.cartId)
     this.cartProducts.set(res.data.products)
     this.totalPrice.set(res.data.totalCartPrice)
     this.count.set(res.numOfCartItems)
+    
   
   },
   error:(err)=>{

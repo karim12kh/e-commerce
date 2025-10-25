@@ -1,0 +1,61 @@
+<section
+  *ngIf="brand()?.image"
+  class="max-w-7xl mx-auto p-6 bg-white dark:bg-gray-900 rounded-3xl shadow-md transition-all duration-300"
+  aria-labelledby="brand-heading"
+>
+  <!-- Brand Info -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
+    <div class="flex justify-center sm:col-span-1">
+      <figure>
+        <img
+          class="rounded-2xl object-cover w-40 h-40 sm:w-48 sm:h-48"
+          [src]="brand().image"
+          [alt]="brand().name + ' brand logo'"
+          loading="lazy"
+          width="180"
+          height="180"
+        />
+        <figcaption class="sr-only">{{ brand().name }} brand image</figcaption>
+      </figure>
+    </div>
+
+    <div class="sm:col-span-2 lg:col-span-4 flex flex-col justify-center gap-4">
+      <div>
+        <h1 id="brand-heading" class="text-gray-900 dark:text-gray-100 text-xl font-bold capitalize">
+          Brand Name:
+        </h1>
+        <h3 class="text-main font-medium text-lg capitalize dark:text-gray-300">
+          {{ brand().name }}
+        </h3>
+      </div>
+    </div>
+  </div>
+
+  <hr class="my-6 border-gray-300 dark:border-gray-700" />
+
+  <div class="flex justify-center mb-6">
+    <input
+      [ngModel]="searchInput()"
+      (ngModelChange)="searchInput.set($event)"
+      type="search"
+      placeholder="Search brand..."
+      class="border border-green-500 w-3/4 sm:w-2/3 lg:w-1/2 rounded-lg p-2 focus:ring-2 focus:ring-green-500 focus:outline-none dark:bg-gray-800 dark:text-white"
+      aria-label="Search within brand"
+    />
+  </div>
+
+  <!--  Filtered products -->
+  <ng-container *ngIf="(productsList() | brandFilter: searchInput() : brand()?._id)?.length; else emptyBlock">
+    <div class="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <app-card
+        *ngFor="let item of productsList() | brandFilter: searchInput() : brand()?._id"
+        class="my-2"
+        [oneproduct]="item"
+      ></app-card>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyBlock>
+    <app-empty-page></app-empty-page>
+  </ng-template>
+</section>

@@ -3,9 +3,9 @@
 <div class="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5 my-10">
 
 @for (item of allBrands(); track item._id) {
-    <div class="  transform hover:scale-102  hover:duration-300 transition-all hover:shadow-lg rounded-lg hover:shadow-green-300  max-w-sm bg-white border border-gray-200 rounded-lg shadow-md dark:bg-gray-800 dark:border-gray-700">
+    <div [routerLink]="['/specific-brand',item._id]" class=" cursor-pointer  transform hover:scale-102  hover:duration-300 transition-all hover:shadow-lg rounded-lg hover:shadow-green-300  max-w-sm bg-white border border-gray-200 rounded-lg shadow-md dark:bg-gray-800 dark:border-gray-700">
     
-        <img class="rounded-t-lg  w-full " [src]="item.image" [alt]="item.slug" />
+        <img class="rounded-t-lg  w-full " [src]="item.image" [alt]="item" />
    
     <div class="p-5">
        

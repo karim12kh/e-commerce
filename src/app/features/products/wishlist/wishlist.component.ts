@@ -17,7 +17,8 @@ export class WishlistComponent {
   private wishlistService = inject(WishlistService);
   private cartService = inject(CartService);
   private toastr:ToastrService=inject(ToastrService);
-   
+     wishlist = signal<string[]>([]);
+
   color:string=''
 
   ngOnInit(): void {
@@ -40,9 +41,12 @@ export class WishlistComponent {
 }
 
 
-removeItem(pId:string|null){
+removeItem(pId:string){
   this.wishlistService.deleteFromWishList(pId).subscribe((res)=>{
-      this.toastr.success(res.message ,"removed from wishlist");
+        this.toastr.info(res.message, "Removed from wishlist");
+          const updated = this.wishlist().filter(id => id !== pId);
+          this.wishlist.set(updated);
+          this.wishlistService.updateWishlistState(updated);
       this.getAllWishList();
       
       this.color="black"

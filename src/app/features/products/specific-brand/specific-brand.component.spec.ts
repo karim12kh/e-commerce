@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LogOutComponent } from './log-out.component';
+import { SpecificBrandComponent } from './specific-brand.component';
 
-describe('LogOutComponent', () => {
-  let component: LogOutComponent;
-  let fixture: ComponentFixture<LogOutComponent>;
+describe('SpecificBrandComponent', () => {
+  let component: SpecificBrandComponent;
+  let fixture: ComponentFixture<SpecificBrandComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LogOutComponent]
+      imports: [SpecificBrandComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LogOutComponent);
+    fixture = TestBed.createComponent(SpecificBrandComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

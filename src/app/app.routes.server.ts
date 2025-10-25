@@ -10,6 +10,18 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server
   },
   {
+    path: 'specific-category/:catId',
+    renderMode: RenderMode.Server
+  },
+  {
+    path: 'specific-brand/:brandId',
+    renderMode: RenderMode.Server
+  },
+  {
+    path: 'specific-order/:id',
+    renderMode: RenderMode.Server
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender
   },

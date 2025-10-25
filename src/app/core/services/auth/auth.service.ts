@@ -5,6 +5,7 @@ import { environment } from '../../../../environments/environment.development';
 import { jwtDecode } from 'jwt-decode';
 import { User } from '../../interfaces/user';
 import { PlatformbrowserService } from '../platformbrowser/platformbrowser.service';
+import { Jwt } from '../../interfaces/jwt';
 
 @Injectable({
   providedIn: 'root'
@@ -44,8 +45,15 @@ setUserData(){
 
 } 
 decodeTOken(){
-  return jwtDecode(localStorage.getItem('userToken')!);
-}
+ const token = localStorage.getItem('userToken');
+    if (!token) return null;
+
+    try {
+      return jwtDecode<Jwt>(token);
+    } catch (error) {
+      console.error('Error decoding token:', error);
+      return null;
+    }}
 
 
 

@@ -1,8 +1,8 @@
-import { OrderService } from './../../../../core/services/order/order.service';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { error } from 'console';
+import { OrderService } from '../../../core/services/order/order.service';
 
 @Component({
   selector: 'app-order',
@@ -13,10 +13,11 @@ import { error } from 'console';
 export class OrderComponent {
   private orderService:OrderService=inject(OrderService)
   private activatedRoute:ActivatedRoute=inject(ActivatedRoute)
+  private router:Router=inject(Router)
   cartId=signal<string |null>("")
 addressForm:FormGroup=new FormGroup({
   details : new FormControl(null,Validators.required),
-  phone : new FormControl(null,Validators.required),
+  phone: new FormControl(null,[Validators.required,Validators.pattern(/^01[0125][0-9]{8}$/)]),
   city : new FormControl(null,Validators.required)
 })
 ngOnInit(): void {
@@ -27,9 +28,11 @@ ngOnInit(): void {
   })
 }
 
-CheckOut(){
 
-this.orderService.checkOutSession( this.cartId() ,this.addressForm.value).subscribe({
+
+CheckOut(){
+    if(this.addressForm.valid){
+      this.orderService.checkOutSession( this.cartId() ,this.addressForm.value).subscribe({
   next:(res)=>{
     console.log(res)
 window.location.href=res.session.url
@@ -38,7 +41,20 @@ window.location.href=res.session.url
     console.log(err)
   },
 })
+    }
+
+
 
 }
-
+processCashOrder() {
+  if(this.addressForm.valid){
+this.orderService.cashOrder(this.cartId(), this.addressForm.value).subscribe({
+      next: (res) => {
+        console.log(res);
+        this.router.navigate(['/allorders']); // Redirect to order summary
+      }
+    });
+  }
+    
+  }
 }

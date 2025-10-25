@@ -3,7 +3,7 @@
   <h4 class="text-green-700 text-2xl font-bold my-6 dark:text-white">Shop Popular Categories</h4>
 
 
-<owl-carousel-o class="my-10" [options]="customOptions">
+<owl-carousel-o class="my-10 w-auto" [options]="customOptions">
 
     @for (slide of categoriesList(); track slide._id) {
       <ng-template class="w-10" carouselSlide [id]="slide._id">

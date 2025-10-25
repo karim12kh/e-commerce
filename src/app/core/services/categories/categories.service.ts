@@ -14,5 +14,8 @@ export class CategoriesService {
   getAllCategoeies():Observable<any>{
     return this.httpClient.get(`${environment.baseUrl}categories`)
   }
+  getSpeCategoeies(catId:string):Observable<any>{
+    return this.httpClient.get(`${environment.baseUrl}categories/${catId}`)
+  }
   
 }

@@ -1,0 +1,39 @@
+<section class="flex flex-col items-center justify-center text-center py-10 px-4 sm:px-6 lg:px-8">
+  <!-- SVG -->
+  <div class="w-56 sm:w-64 md:w-80 lg:w-96 mb-6">
+    <svg
+      viewBox="656 573 264 182"
+      xmlns="http://www.w3.org/2000/svg"
+      class="w-full h-auto"
+    >
+      <!-- الخلفية -->
+      <rect fill-opacity="0.2" fill="#0aad0a" x="656" y="624" width="206" height="38" rx="19"></rect>
+      <rect fill-opacity="0.2" fill="#0aad0a" x="692" y="665" width="192" height="29" rx="14.5"></rect>
+      <rect fill-opacity="0.2" fill="#0aad0a" x="678" y="696" width="192" height="33" rx="16.5"></rect>
+
+      <!-- الشنطة -->
+      <g transform="translate(721, 630)">
+        <polygon fill="#FFA800" points="4 29 120 29 120 0 4 0"></polygon>
+        <polygon fill="#0aad0a" points="120 29 120 0 115.75 0 103 12.4 115.75 29"></polygon>
+        <polygon fill="#0aad0a" points="4 29 4 0 8.25 0 21 12.4 8.25 29"></polygon>
+        <path d="M107.7,112 L15.3,112 C11.3,112 8,108.7 8,104.6 L8,29 L115,29 L115,104.6 C115,108.7 111.7,112 107.7,112"
+          fill="#0aad0a"></path>
+        <path d="M87,46 L87,58.3 C87,71.9 75.8,83 62,83 C48.2,83 37,71.9 37,58.3 L37,46" stroke="#000" stroke-width="3"
+          stroke-linecap="round" fill="none"></path>
+      </g>
+    </svg>
+  </div>
+
+  <!-- النص -->
+  <p class="text-gray-600 dark:text-gray-300 max-w-md text-sm sm:text-base md:text-lg mb-6">
+    We're sorry, but the product you're looking for is currently unavailable.
+  </p>
+
+  <!-- الزر -->
+  <button
+    [routerLink]="['/products']"
+    class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full text-sm sm:text-base font-semibold shadow-md transition duration-300"
+  >
+    Back To Shopping
+  </button>
+</section>

@@ -2,17 +2,17 @@ import { Category } from './../../../core/interfaces/category';
 import { Brands } from '../../../core/interfaces/brands';
 import { BrandsService } from './../../../core/services/brands/brands.service';
 import { Component, inject, signal, OnInit } from '@angular/core';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-brands',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './brands.component.html',
   styleUrl: './brands.component.scss'
 })
 export class BrandsComponent implements OnInit {
   private brandsService:BrandsService=inject(BrandsService);
   allBrands=signal<Brands[]>([]);
-  brand=signal<Brands>({} as Brands);
 
 
 ngOnInit(): void {
@@ -26,10 +26,6 @@ ngOnInit(): void {
       this.allBrands.set(res.data);
     })
   }
-  getSpeBrands(bId:string){
-    this.brandsService.getSpecBrands(bId).subscribe((res)=>{
-      this.brand.set(res.data);
-    })
-  }
+ 
  
 }
