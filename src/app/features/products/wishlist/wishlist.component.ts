@@ -5,10 +5,11 @@ import { Component, inject, signal } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { pid } from 'process';
 import { CardComponent } from '../../../shared/component/card/card.component';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-wishlist',
-  imports: [],
+  imports: [CurrencyPipe],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })

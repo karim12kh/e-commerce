@@ -16,11 +16,17 @@ export class NavBarComponent implements OnInit {
   private cartService = inject(CartService);
   private auth = inject(AuthService);
   private router = inject(Router);
-menuOpen = false;
-
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
+isMenuOpen = false;
+ constructor() {
+    // Auto-close menu when route changes
+    this.router.events.subscribe(() => this.isMenuOpen = false);
   }
+   toggleNavbar() {
+    this.isMenuOpen = !this.isMenuOpen;
+  } closeNavbar() {
+    this.isMenuOpen = false;
+  }
+
   isLogin = signal<boolean>(false);
   cartCount = signal<number>(0);
 

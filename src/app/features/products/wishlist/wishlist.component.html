@@ -1,48 +1,100 @@
+<section  
+  class="bg-gray-100 dark:bg-gray-800 rounded-2xl my-8 px-4 sm:px-6 lg:px-10 py-6 container mx-auto"
+  role="region"
+  aria-labelledby="wishlist-heading"
+>
+  <!-- Heading -->
+  <h2 
+    id="wishlist-heading" 
+    class="text-2xl sm:text-3xl font-bold mb-8 text-center sm:text-left text-gray-900 dark:text-white"
+  >
+    My Wish List
+  </h2>
 
-<section class="bg-gray-100 container dark:bg-gray-500 rounded-4 my-6 p-8">
-    <div class="p-6  ">
-  <!-- Title -->
-  <h2 class="text-2xl font-bold mb-6">My wish List</h2>
+  <!-- Responsive Wishlist Grid -->
+  <div 
+    class="grid gap-6 sm:gap-8 
+           grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    role="list"
+  >
+    @for (item of wishListItems(); track item._id) {
+      <article 
+        class="flex flex-col h-full justify-between bg-white dark:bg-gray-700 rounded-2xl shadow-md 
+               hover:shadow-lg focus-within:ring-2 focus-within:ring-green-500 
+               transition-all duration-300 outline-none"
+        tabindex="0"
+        aria-label="Wishlist item"
+      >
+        <!-- Image -->
+        <div 
+          class="w-full aspect-[3/4] flex items-center justify-center 
+                 bg-gray-100 dark:bg-gray-600 rounded-t-2xl overflow-hidden"
+        >
+          <img 
+            [src]="item.imageCover" 
+            [alt]="item.title"
+            class="object-cover w-full h-full transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+          />
+        </div>
 
-  @for (item of wishListItems(); track item._id) {
-     <div class="flex items-center gap-6 p-4 bg-white rounded-2xl shadow-md  dark:bg-gray-600">
-    <!-- Image -->
-    <div class="w-32 h-40 flex items-center justify-center bg-gray-100 rounded-lg overflow-hidden">
-      <img [src]="item.imageCover" [alt]="item.title"
-           class="object-cover w-full h-full" />
-    </div>
+        <!-- Item Info -->
+        <div class="flex flex-col flex-grow justify-between p-4">
+          <div>
+            <h3 
+              class="text-lg font-semibold text-gray-800 dark:text-white line-clamp-2"
+            >
+              {{ item.title }}
+            </h3>
 
-    <!-- Item Info -->
-    <div class="flex-1">
-      <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-{{    item.title   }}      </h3>
-      <p class="text-green-600 font-semibold mt-1 dark:text-white">  {{item.price}}  EGP</p>
+            <p 
+              class="text-green-600 font-semibold mt-2 dark:text-green-400"
+            >
+              {{ item.price | currency:'EGP' }}
+            </p>
+          </div>
 
-      <!-- Remove -->
-      <button (click)="removeItem(item._id)" class=" cursor-pointer  mt-2 flex items-center text-red-500 hover:text-red-600 transition ">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
-             viewBox="0 0 24 24" class="w-5 h-5 mr-1">
-          <path d="M9 3v1H4v2h16V4h-5V3H9zm-4 6v12a2 2 0 0 0 2 2h10a2 
-                   2 0 0 0 2-2V9H5zm3 2h2v8H8v-8zm6 
-                   0h2v8h-2v-8z"/>
-        </svg>
-        Remove
-      </button>
-    </div>
+          <!-- Action Buttons -->
+          <div class="mt-4 flex flex-col sm:flex-row gap-3 sm:justify-between">
+            
+            <!-- Remove -->
+            <button 
+              type="button"
+              (click)="removeItem(item._id)"
+              class="inline-flex items-center justify-center text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 
+                     focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 
+                     rounded-md transition px-4 py-2 text-sm font-medium bg-transparent border border-red-500/30 hover:bg-red-50 dark:hover:bg-red-600/20"
+              aria-label="Remove item from wishlist"
+            >
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="currentColor" 
+                viewBox="0 0 24 24" 
+                class="w-5 h-5 mr-2"
+                aria-hidden="true"
+              >
+                <path d="M9 3v1H4v2h16V4h-5V3H9zm-4 6v12a2 2 0 0 0 2 2h10a2 
+                        2 0 0 0 2-2V9H5zm3 2h2v8H8v-8zm6 
+                        0h2v8h-2v-8z"/>
+              </svg>
+              Remove
+            </button>
 
-    <!-- Add to Cart Button -->
-    <button (click)="addToCart(item._id)" class="cursor-pointer px-4 py-2 border border-green-500 text-green-600 rounded-lg 
-                   hover:bg-green-50 transition">
-      add To Cart
-    </button>
-  </div> 
-  <br>
-  }
- 
-
-
-
-</div>
-
-   
+            <!-- Add to Cart -->
+            <button 
+              type="button"
+              (click)="addToCart(item._id)" 
+              class="inline-flex items-center justify-center w-full sm:w-auto px-4 py-2 border border-green-500 
+                     text-green-600 dark:text-green-400 rounded-md hover:bg-green-50 dark:hover:bg-green-600/20 
+                     focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition text-sm font-medium"
+              aria-label="Add item to cart"
+            >
+              <i class="fa-solid fa-cart-plus mr-2" aria-hidden="true"></i>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
 </section>

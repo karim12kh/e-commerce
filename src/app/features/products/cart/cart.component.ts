@@ -1,12 +1,11 @@
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from './../../../core/services/cart/cart.service';
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { PlatformbrowserService } from '../../../core/services/platformbrowser/platformbrowser.service';
-PlatformbrowserService
 @Component({
   selector: 'app-cart',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.scss'
 })
@@ -44,7 +43,8 @@ removeItem(pId:string){
 displayCart(){
 this.cartService.getUserCart().subscribe({
   next:(res)=>{
-    this.cartId.set(res.data.cartId)
+
+    this.cartId.set(res.data._id)
     this.cartProducts.set(res.data.products)
     this.totalPrice.set(res.data.totalCartPrice)
     this.count.set(res.numOfCartItems)
@@ -97,7 +97,7 @@ clearCart(){
 
 
 requestOrder(){
-  this.router.navigate(['/order',this.cartId()])
+  this.router.navigate(['/order',this.cartId()]);
 }
 
 }
